@@ -224,14 +224,40 @@ func resolveCommonArtifactActions(a ArtifactResolved, paths Paths) []InstallActi
 	})
 
 	switch strings.ToLower(strings.TrimSpace(a.Format)) {
-	case "raw", "":
-		actions = append(actions, InstallAction{
-			Type: "move",
-			Args: map[string]string{
-				"src":  a.CacheFile,
-				"dest": a.BinaryPath,
+	// case "raw", "":
+	// 	actions = append(actions, InstallAction{
+	// 		Type: "move",
+	// 		Args: map[string]string{
+	// 			"src":  a.CacheFile,
+	// 			"dest": a.BinaryPath,
+	// 		},
+	// 	})
+	// filepath.Join(os.Getenv("HOME"), ".local", "sth")
+	case "raw", "", "appimage":
+		actions = append(actions,
+			InstallAction{
+				Type: "chmod",
+				Args: map[string]string{
+					"path": a.CacheFile,
+					"mode": "0755",
+				},
 			},
-		})
+			InstallAction{
+				Type: "installAppimage",
+				Args: map[string]string{
+					"path": a.CacheFile,
+					"dest": a.InstallDir,
+				},
+			},
+			InstallAction{
+				Type: "move",
+				Args: map[string]string{
+					"src":  a.CacheFile,
+					"dest": a.BinaryPath,
+				},
+			},
+		)
+
 	case "gz":
 		actions = append(actions, InstallAction{
 			Type: "gunzip",

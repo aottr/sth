@@ -97,7 +97,7 @@ func main() {
 					{
 						Name: "test",
 						Action: func(ctx context.Context, cmd *cli.Command) error {
-							recipe, _ := sthpkgs.FetchPackageRecipe("recipes/age/recipe.yml")
+							recipe, _ := sthpkgs.FetchPackageRecipe("recipes/ghostty.appimage/recipe.yml")
 							resolved, _ := sthpkgs.ResolveRecipe(ctx, *recipe)
 							// fmt.Println(recipe)
 							// fmt.Println(resolved)

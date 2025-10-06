@@ -128,6 +128,8 @@ func execAction(ctx context.Context, a InstallAction, rr ResolveResult) error {
 		return actionMove(a.Args["src"], a.Args["dest"])
 	// case "gunzip":
 	// 	return actionGunzip(a.Args["src"], a.Args["dest"], rr.Resolved.Mode)
+	case "installAppimage":
+		return actionInstallAppImage(ctx, &rr.Resolved)
 	case "extract":
 		return actionExtract(a.Args["src"], a.Args["dest"])
 	case "chmod":
